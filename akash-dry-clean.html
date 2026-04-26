@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash Dry Clean | Clean Care, Fresh Wear</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #9A7530;
+    --black: #0A0A0A;
+    --black-soft: #111111;
+    --black-card: #161616;
+    --black-border: #222222;
+    --blue: #1A3A5C;
+    --blue-mid: #1E4D7B;
+    --blue-light: #2563A8;
+    --blue-glow: #3B82F6;
+    --white: #F5F0E8;
+    --white-dim: #B8B0A0;
+    --text-muted: #7A7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 5%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: all 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(10,10,10,0.97);
+    border-bottom-color: rgba(201,168,76,0.3);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(201,168,76,0.4);
+  }
+
+  .nav-logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .nav-logo-text span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: right 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black) !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: box-shadow 0.3s !important;
+  }
+
+  .nav-cta:hover {
+    box-shadow: 0 0 20px rgba(201,168,76,0.5) !important;
+    color: var(--black) !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── FLOATING BUTTONS ─── */
+  .float-btns {
+    position: fixed;
+    bottom: 30px; right: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .float-btn {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .float-btn:hover { transform: scale(1.1); }
+
+  .btn-whatsapp { background: #25D366; }
+  .btn-call { background: linear-gradient(135deg, var(--blue-light), var(--blue)); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 5%; }
+  .section-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--white-dim);
+    margin-top: 16px;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0;
+  }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 70px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(26,58,92,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #0A0A0A 0%, #0D1B2A 50%, #0A0A0A 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at 60% 50%, black 30%, transparent 80%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .orb1 {
+    width: 500px; height: 500px;
+    top: -100px; right: -100px;
+    background: radial-gradient(circle, rgba(26,58,92,0.6) 0%, transparent 70%);
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .orb2 {
+    width: 300px; height: 300px;
+    bottom: 0; left: 10%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    margin-bottom: 28px;
+    background: rgba(201,168,76,0.05);
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    animation: fadeInUp 0.8s 0.2s ease both;
+  }
+
+  .hero-h1 .gold-word {
+    color: var(--gold);
+    display: block;
+    text-shadow: 0 0 60px rgba(201,168,76,0.3);
+  }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--white-dim);
+    margin: 24px 0 40px;
+    line-height: 1.7;
+    animation: fadeInUp 0.8s 0.4s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s 0.6s ease both;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(201,168,76,0.5);
+  }
+
+  .btn-secondary {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    animation: fadeInUp 0.8s 0.8s ease both;
+  }
+
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--white-dim);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── TRUST BANNER ─── */
+  .trust-banner {
+    background: linear-gradient(90deg, var(--blue) 0%, var(--blue-mid) 50%, var(--blue) 100%);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .trust-icon { font-size: 1.3rem; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--black-soft); }
+
+  .services-header { margin-bottom: 60px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--blue-light));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.1);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(30,77,123,0.2));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.4s;
+  }
+
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, rgba(201,168,76,0.25), rgba(30,77,123,0.3));
+    border-color: rgba(201,168,76,0.3);
+    transform: scale(1.1);
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--white-dim);
+    line-height: 1.6;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .tag-blue { background: rgba(37,99,168,0.15); color: #60A5FA; }
+  .tag-red { background: rgba(239,68,68,0.15); color: #F87171; }
+
+  /* ─── PRICING ─── */
+  #pricing { background: var(--black); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 50px;
+  }
+
+  .price-card {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .price-card:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .price-card.featured {
+    border-color: rgba(201,168,76,0.4);
+    background: linear-gradient(160deg, #161616, #1A1A10);
+    box-shadow: 0 0 40px rgba(201,168,76,0.1);
+  }
+
+  .price-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--black-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .price-card.featured .price-header {
+    background: linear-gradient(90deg, rgba(201,168,76,0.1), transparent);
+    border-bottom-color: rgba(201,168,76,0.2);
+  }
+
+  .price-category {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .price-icon { font-size: 1.8rem; }
+
+  .price-list-items { padding: 20px 28px; }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .price-row:last-child { border-bottom: none; }
+
+  .price-item-name {
+    font-size: 0.88rem;
+    color: var(--white-dim);
+  }
+
+  .price-amount {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ─── BOOKING ─── */
+  #booking {
+    background: linear-gradient(160deg, #0D1B2A, var(--black) 60%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #booking::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,58,92,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .booking-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+  }
+
+  .booking-info { padding-top: 20px; }
+
+  .booking-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .perk-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+  }
+
+  .perk-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(30,77,123,0.15));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .perk-text strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .perk-text span {
+    font-size: 0.8rem;
+    color: var(--white-dim);
+  }
+
+  .booking-form-wrap {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,76,0.05);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .form-subtitle {
+    font-size: 0.85rem;
+    color: var(--white-dim);
+    margin-bottom: 28px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    outline: none;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+  }
+
+  .form-group select option { background: var(--black-card); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn-book {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+
+  .btn-book:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+  }
+
+  /* ─── REVIEWS ─── */
+  #reviews { background: var(--black-soft); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 50px;
+  }
+
+  .review-card {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s;
+  }
+
+  .review-card:hover {
+    border-color: rgba(201,168,76,0.2);
+    transform: translateY(-4px);
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .reviewer-name { font-weight: 600; font-size: 0.88rem; color: var(--white); }
+  .reviewer-location { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--black); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 50px;
+  }
+
+  .contact-info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: 14px;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .contact-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.03);
+    transform: translateX(4px);
+  }
+
+  .contact-card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .icon-gold { background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05)); }
+  .icon-green { background: rgba(37,211,102,0.1); }
+  .icon-blue { background: rgba(37,99,168,0.15); }
+
+  .contact-card-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+  .contact-card-value { font-size: 0.95rem; color: var(--white); font-weight: 500; margin-top: 2px; }
+
+  .map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--black-border);
+    height: 350px;
+  }
+
+  .map-container iframe { width: 100%; height: 100%; border: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black-soft);
+    border-top: 1px solid var(--black-border);
+    padding: 60px 5% 30px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+
+  .footer-brand p {
+    font-size: 0.88rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 280px;
+  }
+
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    color: var(--white-dim);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--black-border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .footer-bottom span { color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: var(--black-card);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 50px 40px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 60px rgba(201,168,76,0.1);
+    animation: fadeInUp 0.4s ease;
+  }
+
+  .modal-icon { font-size: 4rem; margin-bottom: 20px; }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .modal-text { color: var(--white-dim); line-height: 1.6; font-size: 0.9rem; }
+  .modal-close {
+    margin-top: 28px;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: rgba(10,10,10,0.98); padding: 20px; gap: 16px; border-bottom: 1px solid var(--black-border); }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    section { padding: 70px 5%; }
+    .hero-stats { gap: 24px; }
+    .booking-container { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    .trust-banner { gap: 24px; }
+    .footer-bottom { text-align: center; justify-content: center; }
+  }
+
+  @media (max-width: 480px) {
+    .booking-form-wrap { padding: 28px 20px; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn-primary, .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <a href="https://wa.me/917892566494?text=Hi%20Akash%20Dry%20Clean%2C%20I%20want%20to%20book%20a%20pickup!" class="float-btn btn-whatsapp" target="_blank" title="WhatsApp">💬</a>
+  <a href="tel:+917892566494" class="float-btn btn-call" title="Call Now">📞</a>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <div class="modal-title">Booking Confirmed!</div>
+    <p class="modal-text">Thank you! Our team will contact you shortly to confirm your pickup time. Experience the <strong>Akash Dry Clean</strong> difference.</p>
+    <button class="modal-close" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#home">
+    <div class="nav-logo-icon">👔</div>
+    <div class="nav-logo-text">Akash<span> Dry Clean</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME / HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Bangalore's Premium Laundry Service</div>
+    <h1 class="hero-h1">
+      Clean Care,
+      <span class="gold-word">Fresh Wear.</span>
+    </h1>
+    <p class="hero-tagline">
+      Professional dry cleaning & laundry solutions delivered to your doorstep. 
+      Trusted by thousands in Bangalore with same-day express service.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">📅 Book Pickup Now</a>
+      <a href="tel:+917892566494" class="btn-secondary">📞 Call Us Free</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">5000+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Services Offered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24H</div>
+        <div class="stat-label">Express Delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BANNER -->
+<div class="trust-banner">
+  <div class="trust-item"><span class="trust-icon">🚀</span> Fast Pickup & Delivery</div>
+  <div class="trust-item"><span class="trust-icon">✨</span> Premium Quality Clean</div>
+  <div class="trust-item"><span class="trust-icon">🛡️</span> Clothes Fully Protected</div>
+  <div class="trust-item"><span class="trust-icon">⚡</span> 24 Hour Express Service</div>
+  <div class="trust-item"><span class="trust-icon">🏠</span> Doorstep Delivery</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Our Premium <span>Services</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">From everyday wear to precious garments — we handle every fabric with expert care and precision.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🧥</div>
+      <div class="service-name">Dry Cleaning</div>
+      <p class="service-desc">Professional dry cleaning for delicate fabrics, suits, blazers, and formal wear with solvent-based cleaning.</p>
+      <span class="service-tag tag-gold">Most Popular</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🫧</div>
+      <div class="service-name">Wash & Fold</div>
+      <p class="service-desc">Complete laundry service — washed, dried, and neatly folded for everyday clothing and essentials.</p>
+      <span class="service-tag tag-blue">Daily Wear</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">♨️</div>
+      <div class="service-name">Steam Iron</div>
+      <p class="service-desc">Precision steam ironing to remove all wrinkles and creases, giving your clothes a crisp, fresh finish.</p>
+      <span class="service-tag tag-blue">Office Ready</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🥻</div>
+      <div class="service-name">Saree Cleaning</div>
+      <p class="service-desc">Gentle yet thorough cleaning for silk, cotton, and designer sarees with careful handling of embroidery.</p>
+      <span class="service-tag tag-gold">Speciality</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">👰</div>
+      <div class="service-name">Wedding Dress Cleaning</div>
+      <p class="service-desc">Pristine restoration of bridal lehengas, gowns, and sherwanis. Preserve your most precious memories.</p>
+      <span class="service-tag tag-gold">Premium Care</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">👟</div>
+      <div class="service-name">Shoe Cleaning</div>
+      <p class="service-desc">Deep cleaning for sneakers, leather shoes, and formal footwear. Restore your shoes to like-new condition.</p>
+      <span class="service-tag tag-blue">Trending</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🪟</div>
+      <div class="service-name">Curtain Cleaning</div>
+      <p class="service-desc">Large-format cleaning for curtains, drapes, and blinds. Free pickup and delivery at your doorstep.</p>
+      <span class="service-tag tag-blue">Home Care</span>
+    </div>
+    <div class="service-card reveal" style="border-color: rgba(239,68,68,0.3); background: linear-gradient(135deg, #161616, #1A1010);">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Express 24H Service</div>
+      <p class="service-desc">Need it urgently? Our express service guarantees pickup, cleaning, and delivery within 24 hours.</p>
+      <span class="service-tag tag-red">🔥 Urgent</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="reveal">
+    <span class="section-tag">Transparent Pricing</span>
+    <h2 class="section-title">Our Price <span>List</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Affordable premium care with no hidden charges. Pay exactly what you see.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card featured reveal">
+      <div class="price-header">
+        <div class="price-category">🧥 Dry Cleaning</div>
+        <span class="price-icon"></span>
+      </div>
+      <div class="price-list-items">
+        <div class="price-row"><span class="price-item-name">Shirt / T-Shirt</span><span class="price-amount">₹80</span></div>
+        <div class="price-row"><span class="price-item-name">Trousers / Jeans</span><span class="price-amount">₹100</span></div>
+        <div class="price-row"><span class="price-item-name">Suit (2-piece)</span><span class="price-amount">₹350</span></div>
+        <div class="price-row"><span class="price-item-name">Blazer</span><span class="price-amount">₹220</span></div>
+        <div class="price-row"><span class="price-item-name">Jacket / Coat</span><span class="price-amount">₹300</span></div>
+        <div class="price-row"><span class="price-item-name">Woolen Sweater</span><span class="price-amount">₹180</span></div>
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-header">
+        <div class="price-category">🥻 Ethnic Wear</div>
+        <span class="price-icon"></span>
+      </div>
+      <div class="price-list-items">
+        <div class="price-row"><span class="price-item-name">Silk Saree</span><span class="price-amount">₹200</span></div>
+        <div class="price-row"><span class="price-item-name">Cotton Saree</span><span class="price-amount">₹120</span></div>
+        <div class="price-row"><span class="price-item-name">Salwar Kameez</span><span class="price-amount">₹150</span></div>
+        <div class="price-row"><span class="price-item-name">Lehenga</span><span class="price-amount">₹500</span></div>
+        <div class="price-row"><span class="price-item-name">Sherwani</span><span class="price-amount">₹450</span></div>
+        <div class="price-row"><span class="price-item-name">Dupatta</span><span class="price-amount">₹60</span></div>
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-header">
+        <div class="price-category">🫧 Wash & Iron</div>
+        <span class="price-icon"></span>
+      </div>
+      <div class="price-list-items">
+        <div class="price-row"><span class="price-item-name">Shirt (Wash+Iron)</span><span class="price-amount">₹40</span></div>
+        <div class="price-row"><span class="price-item-name">Trouser (Wash+Iron)</span><span class="price-amount">₹60</span></div>
+        <div class="price-row"><span class="price-item-name">Bedsheet (Double)</span><span class="price-amount">₹120</span></div>
+        <div class="price-row"><span class="price-item-name">Pillow Cover (pair)</span><span class="price-amount">₹40</span></div>
+        <div class="price-row"><span class="price-item-name">Blanket / Quilt</span><span class="price-amount">₹200</span></div>
+        <div class="price-row"><span class="price-item-name">Towel</span><span class="price-amount">₹30</span></div>
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-header">
+        <div class="price-category">✨ Speciality</div>
+        <span class="price-icon"></span>
+      </div>
+      <div class="price-list-items">
+        <div class="price-row"><span class="price-item-name">Wedding Dress</span><span class="price-amount">₹1200+</span></div>
+        <div class="price-row"><span class="price-item-name">Shoes (pair)</span><span class="price-amount">₹250</span></div>
+        <div class="price-row"><span class="price-item-name">Curtain (per panel)</span><span class="price-amount">₹150</span></div>
+        <div class="price-row"><span class="price-item-name">Sofa Cover (3-seater)</span><span class="price-amount">₹400</span></div>
+        <div class="price-row"><span class="price-item-name">Express 24H (extra)</span><span class="price-amount">+₹100</span></div>
+        <div class="price-row"><span class="price-item-name">Pickup & Delivery</span><span class="price-amount">FREE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-container">
+    <div class="booking-info reveal">
+      <span class="section-tag">Book a Pickup</span>
+      <h2 class="section-title">Schedule Your <span>Laundry</span></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Fill the form and we'll be at your doorstep. Fast, reliable, and hassle-free.</p>
+      <div class="booking-perks">
+        <div class="perk-item">
+          <div class="perk-icon">🚗</div>
+          <div class="perk-text">
+            <strong>Free Pickup & Delivery</strong>
+            <span>We come to you — no extra charges</span>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon">⚡</div>
+          <div class="perk-text">
+            <strong>24-Hour Express Option</strong>
+            <span>Urgent? Get it back the next day</span>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon">💎</div>
+          <div class="perk-text">
+            <strong>Expert Fabric Care</strong>
+            <span>Professional cleaning for all fabric types</span>
+          </div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-icon">📲</div>
+          <div class="perk-text">
+            <strong>WhatsApp Confirmation</strong>
+            <span>Get instant booking confirmation on WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="booking-form-wrap reveal">
+      <div class="form-title">Book Your Pickup</div>
+      <div class="form-subtitle">We'll confirm within 30 minutes ⚡</div>
+      <div id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="custPhone" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Pickup Address</label>
+          <textarea id="custAddress" placeholder="House/Flat No, Street, Area, Bangalore..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Required</label>
+            <select id="custService">
+              <option value="">Select Service</option>
+              <option>Dry Cleaning</option>
+              <option>Wash &amp; Fold</option>
+              <option>Steam Iron</option>
+              <option>Saree Cleaning</option>
+              <option>Wedding Dress Cleaning</option>
+              <option>Shoe Cleaning</option>
+              <option>Curtain Cleaning</option>
+              <option>Express 24H Service</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Pickup Time</label>
+            <input type="datetime-local" id="custTime">
+          </div>
+        </div>
+        <button class="btn-book" onclick="submitBooking()">🚀 Confirm My Pickup</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reveal" style="text-align:center;">
+    <span class="section-tag">Customer Love</span>
+    <h2 class="section-title">What Bangaloreans <span>Say</span></h2>
+    <div class="divider" style="margin: 20px auto;"></div>
+    <p class="section-subtitle" style="margin: 0 auto;">Real reviews from real customers who trust Akash Dry Clean.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"My silk sarees came back looking absolutely brand new! The care they take with delicate fabrics is unmatched. Highly recommend to everyone."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #C9A84C, #9A7530); color: #0A0A0A;">PR</div>
+        <div>
+          <div class="reviewer-name">Priya Ramesh</div>
+          <div class="reviewer-location">Hebbal, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Used the express 24H service for my wedding suit and they delivered it perfectly pressed and cleaned. Lifesavers! The pickup was so convenient."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #1E4D7B, #1A3A5C); color: white;">AK</div>
+        <div>
+          <div class="reviewer-name">Arjun Kumar</div>
+          <div class="reviewer-location">Yelahanka, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"My bridal lehenga was in their hands and came back absolutely stunning. The attention to detail is incredible. This is the only place I trust now!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #9333ea, #6b21a8); color: white;">SM</div>
+        <div>
+          <div class="reviewer-name">Sneha Mehta</div>
+          <div class="reviewer-location">Vidyanagar, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The shoe cleaning service is amazing! My white sneakers look fresh out of the box. Free pickup makes it so easy. 10/10 would recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #059669, #047857); color: white;">RN</div>
+        <div>
+          <div class="reviewer-name">Rohit Naidu</div>
+          <div class="reviewer-location">New Airport Road, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Been using Akash Dry Clean for 6 months now. My work shirts are always crisp and perfect. The team is professional and always on time."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #dc2626, #b91c1c); color: white;">VR</div>
+        <div>
+          <div class="reviewer-name">Vijay Rao</div>
+          <div class="reviewer-location">Kalyan Nagar, Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Had all my curtains cleaned — they look brand new! Great service and reasonable prices. Will definitely be their regular customer."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #d97706, #b45309); color: white;">DP</div>
+        <div>
+          <div class="reviewer-name">Deepa Pillai</div>
+          <div class="reviewer-location">Jakkur, Bangalore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Contact <span>Us</span></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">We're always here to help. Reach out via call, WhatsApp, or visit us directly.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info-cards">
+        <a href="tel:+917892566494" class="contact-card">
+          <div class="contact-card-icon icon-gold">📞</div>
+          <div>
+            <div class="contact-card-label">Call Us</div>
+            <div class="contact-card-value">+91 78925 66494</div>
+          </div>
+        </a>
+        <a href="https://wa.me/917892566494" class="contact-card" target="_blank">
+          <div class="contact-card-icon icon-green">💬</div>
+          <div>
+            <div class="contact-card-label">WhatsApp</div>
+            <div class="contact-card-value">Chat on WhatsApp</div>
+          </div>
+        </a>
+        <div class="contact-card">
+          <div class="contact-card-icon icon-gold">📍</div>
+          <div>
+            <div class="contact-card-label">Our Location</div>
+            <div class="contact-card-value">Vidyanagar Cross, New Airport Road, Bengaluru</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon icon-blue">🕐</div>
+          <div>
+            <div class="contact-card-label">Working Hours</div>
+            <div class="contact-card-value">Mon–Sat: 8 AM – 9 PM | Sun: 9 AM – 6 PM</div>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/917892566494?text=Hi%20Akash%20Dry%20Clean!%20I%20want%20to%20book%20a%20pickup." class="btn-primary" target="_blank" style="display:inline-flex;">
+        💬 Book via WhatsApp
+      </a>
+    </div>
+    <div class="reveal">
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.1!2d77.5946!3d13.0827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDA0JzU3LjciTiA3N8KwMzUnNDAuNiJF!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          title="Akash Dry Clean Location - Vidyanagar Cross, New Airport Road, Bengaluru">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#home" style="text-decoration:none; display:inline-flex;">
+        <div class="nav-logo-icon">👔</div>
+        <div class="nav-logo-text">Akash<span> Dry Clean</span></div>
+      </a>
+      <p>Premium laundry and dry cleaning services in Bangalore. We care for your clothes like our own. Clean Care, Fresh Wear.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#pricing">Price List</a></li>
+        <li><a href="#booking">Book a Pickup</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Dry Cleaning</a></li>
+        <li><a href="#services">Wash &amp; Fold</a></li>
+        <li><a href="#services">Saree Cleaning</a></li>
+        <li><a href="#services">Shoe Cleaning</a></li>
+        <li><a href="#services">Express 24H</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span>Akash Dry Clean</span>. All rights reserved. Bengaluru, Karnataka.</p>
+    <p>Made with <span>♥</span> for Bangalore</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Hamburger toggle
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Booking form
+  function submitBooking() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const service = document.getElementById('custService').value;
+
+    if (!name || !phone || !address || !service) {
+      alert('⚠️ Please fill in all required fields before booking.');
+      return;
+    }
+
+    const time = document.getElementById('custTime').value;
+    const msg = `Hi Akash Dry Clean! 🙏\n\n*New Booking Request*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n📍 Address: ${address}\n🧺 Service: ${service}\n⏰ Pickup Time: ${time || 'Flexible'}\n\nPlease confirm my booking!`;
+    const waUrl = `https://wa.me/917892566494?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+    document.getElementById('successModal').classList.add('active');
+
+    // Clear form
+    ['custName','custPhone','custAddress','custTime'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('custService').value = '';
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('active');
+  }
+
+  // Close modal on overlay click
+  document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Set min datetime to now
+  const dtInput = document.getElementById('custTime');
+  if (dtInput) {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    dtInput.min = now.toISOString().slice(0,16);
+  }
+</script>
+</body>
+</html>
